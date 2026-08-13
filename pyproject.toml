@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osca"
+version = "0.6.0"
+description = "OSCA: Open Source Contribution Agent - local-first orchestration for open-source workflows"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+osca = "osca.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["osca*", "pr_verifier*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
